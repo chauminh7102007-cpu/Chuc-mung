@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Chúc mừng 20-10</title>
+<style>
+  :root{
+    --bg:#fff5f9;
+    --pink-1:#ffb6d5;
+    --pink-2:#ff88c8;
+    --accent:#ff4da6;
+    --text:#4b2438;
+    --card:#fffafc;
+    --shadow: 0 8px 30px rgba(203,57,133,0.12);
+    --glass: rgba(255,255,255,0.7);
+    --floral: rgba(255,77,166,0.06);
+  }
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,var(--bg), #ffeef8 60%);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Center app */
+  .wrap{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    box-sizing:border-box;
+  }
+
+  /* Envelope stage */
+  .envelope-stage{
+    width:420px;
+    max-width:94vw;
+    height:600px;
+    position:relative;
+    perspective:1200px;
+  }
+
+  .envelope {
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+  }
+
+  /* Envelope back */
+  .env-back{
+    position:absolute;
+    inset:0;
+    background: linear-gradient(180deg,var(--pink-1),var(--pink-2));
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .env-back .title{
+    text-align:center;
+    color:white;
+    font-weight:700;
+    font-size:20px;
+    letter-spacing:0.6px;
+    transform:translateY(-20px);
+  }
+
+  /* flap */
+  .flap{
+    position:absolute;
+    left:8%;
+    right:8%;
+    top:6%;
+    height:54%;
+    background: linear-gradient(180deg, #ffd9ed 0%, #ffb6d5 100%);
+    border-radius:12px;
+    transform-origin:50% 0%;
+    transform:rotateX(0deg);
+    transition: transform 700ms cubic-bezier(.2,.9,.3,1);
+    box-shadow: 0 12px 40px rgba(200,50,120,0.14);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:auto;
+  }
+
+  .flap .envelope-seal{
+    width:86px;
+    height:86px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff2f9, #ff6aa6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    color:white;
+    font-size:26px;
+    box-shadow:0 6px 18px rgba(255,77,166,0.16);
+  }
+
+  .flap.open { transform: rotateX(-170deg); }
+
+  /* letter inside */
+  .letter{
+    position:absolute;
+    left:6%;
+    right:6%;
+    top:18%;
+    bottom:7%;
+    background:var(--card);
+    border-radius:12px;
+    box-shadow: 0 20px 40px rgba(90,30,60,0.08);
+    padding:22px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transform-origin:center top;
+    transition: transform 450ms ease, opacity 300ms ease;
+  }
+
+  .letter.hidden{ opacity:0; transform:scale(.98); pointer-events:none; }
+
+  /* internal scroll area that will hold sections */
+  .letter-body{
+    flex:1;
+    overflow: auto;
+    -webkit-overflow-scrolling:touch;
+    position:relative;
+    padding:10px 14px;
+  }
+
+  /* decorative floral corners using SVG background for subtle effect */
+  .floral-bg{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      radial-gradient(circle at 10% 15%, var(--floral), transparent 12%),
+      radial-gradient(circle at 92% 85%, var(--floral), transparent 10%);
+    opacity:0.9;
+  }
+
+  /* sections stacking */
+  .section{
+    width:100%;
+    max-width:780px;
+    margin: 18px auto;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), #fffafc);
+    border-radius:14px;
+    padding:20px;
+    box-shadow: 0 8px 24px rgba(230,70,150,0.06);
+    transform: translateY(40vh) scale(.98);
+    opacity:0;
+    transition: transform 700ms cubic-bezier(.2,.9,.3,1), opacity 600ms ease;
+    position:relative;
+    border:1px solid rgba(255,77,166,0.06);
+  }
+
+  .section.show{
+    transform: translateY(0) scale(1);
+    opacity:1;
+  }
+
+  .section .heading{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-weight:700;
+    color:var(--accent);
+    font-size:18px;
+    margin-bottom:8px;
+  }
+  .section p{
+    margin:6px 0;
+    line-height:1.6;
+    color:#4b2940;
+  }
+
+  /* small floral vignette inside sections */
+  .flower{
+    position:absolute;
+    right:14px;
+    bottom:10px;
+    width:96px;
+    height:96px;
+    opacity:0.12;
+    transform:rotate(-14deg);
+    pointer-events:none;
+    filter: blur(0.6px);
+  }
+
+  /* footer controls */
+  .controls{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    padding:14px 0 6px;
+  }
+  button{
+    background:var(--accent);
+    color:white;
+    padding:10px 16px;
+    border-radius:10px;
+    border:0;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(255,77,166,0.14);
+  }
+  button.secondary{
+    background:transparent;
+    color:var(--accent);
+    border:2px solid rgba(255,77,166,0.12);
+    box-shadow:none;
+    font-weight:700;
+  }
+
+  /* Thank You screen */
+  .thankyou{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    flex-direction:column;
+    gap:12px;
+    padding:20px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,240,250,0.85));
+    border-radius:12px;
+    transform: scale(0.98);
+    opacity:0;
+    transition:opacity 400ms ease, transform 300ms ease;
+    pointer-events:none;
+  }
+  .thankyou.show{
+    opacity:1;
+    transform: scale(1);
+    pointer-events:auto;
+  }
+  .thankyou h2{
+    margin:0;
+    color:var(--accent);
+    font-size:26px;
+  }
+  .thankyou p{ margin:0; color:#6b3b4f; }
+
+  /* small hint for user */
+  .hint{
+    position:absolute;
+    bottom:-12px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#7a3c59;
+    font-size:13px;
+    background:linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.6));
+    padding:6px 10px;
+    border-radius:999px;
+    box-shadow: 0 6px 18px rgba(180,70,120,0.06);
+    border:1px solid rgba(255,77,166,0.06);
+  }
+
+  /* responsive */
+  @media (max-width:520px){
+    .envelope-stage{ height:85vh; }
+    .flap .envelope-seal{ width:72px; height:72px; font-size:20px;}
+  }
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="envelope-stage" role="application" aria-label="Thiệp chúc mừng 20/10">
+      <div class="envelope" id="envelope">
+        <div class="env-back" aria-hidden="true">
+          <div>
+            <div class="title">Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10</div>
+          </div>
+          <svg width="0" height="0" style="position:absolute">
+            <!-- defs for reuse -->
+          </svg>
+        </div>
+
+        <div class="flap" id="flap" title="Nhấn để mở thiệp" role="button" aria-pressed="false">
+          <div class="envelope-seal">❤</div>
+        </div>
+
+        <div class="letter hidden" id="letter" aria-hidden="true">
+          <div class="floral-bg" aria-hidden="true"></div>
+          <div class="letter-body" id="letterBody" tabindex="0" aria-label="Nội dung thư. Kéo lên để xem các phần.">
+            <!-- Section 1: Chúc mừng -->
+            <article class="section" id="s1">
+              <div class="heading">🌸 Lời chúc mừng</div>
+              <p>Chúc bạn một ngày 20-10 tràn đầy yêu thương — được nhớ, được trân trọng và được yêu theo cách xứng đáng nhất.</p>
+              <p>Hôm nay là dịp để tôn vinh những nụ cười, sự chu đáo và mọi điều nhẹ nhàng mà bạn mang đến cho thế giới.</p>
+              <svg class="flower" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g fill="none" stroke="#ff4da6" stroke-width="2">
+                  <circle cx="50" cy="24" r="8" fill="#ff79b6" opacity="0.12"/>
+                  <path d="M50 10 C60 18 70 18 78 26" opacity="0.12"/>
+                </g>
+              </svg>
+            </article>
+
+            <!-- Section 2: Vẻ đẹp trường tồn -->
+            <article class="section" id="s2">
+              <div class="heading">🌷 Vẻ đẹp trường tồn</div>
+              <p>Không chỉ là vẻ ngoài, mà là vẻ đẹp của tấm lòng — kiên nhẫn, dịu dàng, và mạnh mẽ. Mong rằng mỗi ngày bạn đều cảm nhận được vẻ đẹp ấy lan tỏa.</p>
+              <p>Hãy luôn rạng rỡ theo cách riêng: tươi tắn, tự tin và bất chấp thời gian.</p>
+              <svg class="flower" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g fill="#ffc0dd" opacity="0.1">
+                  <circle cx="18" cy="78" r="18"/>
+                  <circle cx="36" cy="88" r="12"/>
+                </g>
+              </svg>
+            </article>
+
+            <!-- Section 3: Sức khoẻ & Hạnh phúc -->
+            <article class="section" id="s3">
+              <div class="heading">🌼 Sức khỏe & Hạnh phúc</div>
+              <p>Chúc bạn luôn khỏe mạnh, mỗi buổi sáng bắt đầu bằng an yên và kết thúc bằng nụ cười.</p>
+              <p>Hạnh phúc không phải đích đến mà là hành trang nhỏ mỗi ngày — mong bạn thu thập thật nhiều khoảnh khắc ấm áp.</p>
+              <svg class="flower" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g fill="#ffd0e8" opacity="0.12">
+                  <path d="M20 40 Q30 10 60 30 Q80 45 60 60 Q35 75 22 58 Z"/>
+                </g>
+              </svg>
+            </article>
+
+            <!-- Section 4: Thành công rực rỡ -->
+            <article class="section" id="s4">
+              <div class="heading">✨ Thành công rực rỡ</div>
+              <p>Mong mọi dự định bạn ấp ủ sẽ gặt hái thành quả xứng đáng — lớn hay nhỏ đều là bước tiến đáng trân trọng.</p>
+              <p>Chúc bạn luôn có đủ dũng khí để bắt đầu, đủ khôn ngoan để giữ lửa, và đủ may mắn để gặp những người đồng hành tốt.</p>
+              <svg class="flower" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g fill="#ffd1ea" opacity="0.12">
+                  <circle cx="70" cy="18" r="20"/>
+                  <path d="M60 10 L76 26" stroke="#ff4da6" stroke-width="1.2" opacity="0.18"/>
+                </g>
+              </svg>
+            </article>
+
+            <!-- Extra personalized wishes below -->
+            <div style="max-width:780px;margin:18px auto; text-align:center; color:#7a3c59;">
+              <p style="font-weight:600;margin-bottom:6px;">Mong thêm vài điều chân thành:</p>
+              <p style="margin:0 10px 14px;">Chúc bạn luôn giữ được niềm vui trong công việc, tìm thấy yêu thương đúng lúc, và có những chuyến đi nhỏ để làm mới tâm hồn.</p>
+            </div>
+
+            <!-- End spacer so last section can scroll fully into view -->
+            <div style="height:60px"></div>
+          </div>
+
+          <div class="controls" aria-hidden="true">
+            <button id="foldBtn" class="secondary">Thu gọn (Trả về)</button>
+            <button id="thanksBtn">Hoàn tất & Cảm ơn</button>
+          </div>
+
+          <div class="thankyou" id="thankyou" role="status" aria-live="polite">
+            <h2>Cảm ơn bạn đã mở thư!</h2>
+            <p>Chúc bạn một ngày 20/10 thật ấm áp và tràn ngập yêu thương.</p>
+            <button id="reopen">Mở lại thư</button>
+          </div>
+
+          <div class="hint">Kéo lên / Scroll để xem tiếp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Elements
+  const flap = document.getElementById('flap');
+  const letter = document.getElementById('letter');
+  const envelope = document.getElementById('envelope');
+  const letterBody = document.getElementById('letterBody');
+  const sections = Array.from(document.querySelectorAll('.section'));
+  const thanks = document.getElementById('thankyou');
+  const foldBtn = document.getElementById('foldBtn');
+  const thanksBtn = document.getElementById('thanksBtn');
+  const reopenBtn = document.getElementById('reopen');
+
+  // Open envelope on click/tap
+  flap.addEventListener('click', () => {
+    flap.classList.add('open');
+    flap.setAttribute('aria-pressed','true');
+    setTimeout(()=> {
+      letter.classList.remove('hidden');
+      letter.setAttribute('aria-hidden','false');
+      // focus to allow keyboard scroll
+      letterBody.focus();
+      // animate first section slightly after open
+    }, 260);
+  });
+
+  // IntersectionObserver to reveal sections as they come into view
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+      }
+    });
+  }, {
+    root: letterBody,
+    rootMargin: '0px 0px -10% 0px',
+    threshold: 0.2
+  });
+  sections.forEach(s=>io.observe(s));
+
+  // Support drag / swipe to scroll next: quick pointer drag detection
+  let pointerStartY = null;
+  let pointerLastTime = 0;
+  letterBody.addEventListener('pointerdown', (e)=>{
+    pointerStartY = e.clientY;
+    pointerLastTime = Date.now();
+    letterBody.setPointerCapture(e.pointerId);
+  });
+  letterBody.addEventListener('pointerup', (e)=>{
+    if(pointerStartY === null) return;
+    const deltaY = e.clientY - pointerStartY;
+    const dt = Date.now() - pointerLastTime;
+    // if user swiped up quickly, scroll a bit further to reveal next
+    if(deltaY < -30 && dt < 600){
+      letterBody.scrollBy({ top: 220, behavior: 'smooth' });
+    } else if (deltaY > 30 && dt < 600){
+      letterBody.scrollBy({ top: -220, behavior: 'smooth' });
+    }
+    pointerStartY = null;
+  });
+
+  // Fold all -> collapse sections and return to envelope screen
+  foldBtn.addEventListener('click', ()=>{
+    // collapse: hide letter, close flap
+    letter.classList.add('hidden');
+    letter.setAttribute('aria-hidden','true');
+    flap.classList.remove('open');
+    flap.setAttribute('aria-pressed','false');
+    // reset sections to hidden for next open
+    setTimeout(()=> {
+      sections.forEach(s => s.classList.remove('show'));
+      letterBody.scrollTop = 0;
+      thanks.classList.remove('show');
+    }, 300);
+  });
+
+  // Show Thank you screen
+  thanksBtn.addEventListener('click', ()=>{
+    thanks.classList.add('show');
+    // scroll to top so UI stable
+    letterBody.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  reopenBtn.addEventListener('click', ()=>{
+    thanks.classList.remove('show');
+  });
+
+  // Accessibility: open letter with Enter/Space on flap
+  flap.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      flap.click();
+    }
+  });
+
+  // Small convenience: when all sections become visible, show a subtle confetti-like effect (CSS simple)
+  let shownCount = 0;
+  sections.forEach(s=>{
+    const obs = new MutationObserver(()=> {
+      if(s.classList.contains('show')){
+        shownCount++;
+        if(shownCount === sections.length){
+          // show tiny flash around envelope
+          envelope.animate([
+            { boxShadow: '0 6px 18px rgba(255,77,166,0.08)' },
+            { boxShadow: '0 18px 48px rgba(255,77,166,0.18)' },
+            { boxShadow: '0 6px 18px rgba(255,77,166,0.08)' }
+          ], { duration: 900, iterations:1 });
+        }
+      }
+    });
+    obs.observe(s, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  // Keyboard hint: ArrowDown/ArrowUp to scroll letter
+  document.addEventListener('keydown', (e)=>{
+    if(letter.classList.contains('hidden')) return;
+    if(e.key === 'ArrowDown'){
+      letterBody.scrollBy({ top: 160, behavior: 'smooth' });
+    } else if(e.key === 'ArrowUp'){
+      letterBody.scrollBy({ top: -160, behavior: 'smooth' });
+    }
+  });
+
+  // touch-friendly: if user taps outside letter when letter is open -> fold
+  document.addEventListener('click', (e)=>{
+    if(letter.classList.contains('hidden')) return;
+    const inside = letter.contains(e.target) || flap.contains(e.target);
+    if(!inside){
+      // gentle auto fold
+      letter.classList.add('hidden');
+      flap.classList.remove('open');
+      setTimeout(()=> {
+        sections.forEach(s => s.classList.remove('show'));
+        letterBody.scrollTop = 0;
+      }, 300);
+    }
+  }, true);
+
+  // Prevent accidental text selection during drag
+  letterBody.addEventListener('dragstart', e => e.preventDefault());
+</script>
+</body>
+</html>
